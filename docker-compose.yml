@@ -1,0 +1,26 @@
+# Local copy of the Railway project: VROOM in front of the Valhalla template's image.
+# PORT=8080 mimics what Railway injects; the host reaches the exposed 3000, so a
+# passing test.sh proves the container answers on both.
+services:
+  valhalla:
+    image: ghcr.io/kolebjak/railway-valhalla:latest
+    volumes:
+      - valhalla-tiles:/custom_files
+    environment:
+      tile_urls: https://download.openstreetmap.fr/extracts/europe/monaco-latest.osm.pbf
+
+  vroom:
+    build: .
+    ports:
+      - "${VROOM_HOST_PORT:-3000}:3000"
+    environment:
+      PORT: "8080"
+      VALHALLA_HOST: valhalla
+
+# Dual-stack, like Railway's private network.
+networks:
+  default:
+    enable_ipv6: true
+
+volumes:
+  valhalla-tiles:
