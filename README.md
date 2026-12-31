@@ -7,6 +7,13 @@ solves the problem, [Valhalla](https://github.com/kolebjak/railway-valhalla) sup
 real road travel times over any OpenStreetMap region. Post vehicles and stops, get
 back who goes where, in what order and when. No per-request fees or API key.
 
+## Why self-host it
+
+- **The meter stops running.** Planning 100 stops takes a matrix of 10,000 travel times. Do that 100 times a month and Mapbox's Matrix API lists at about $1,600 ([December 2026 prices](https://www.mapbox.com/pricing)). Here you pay only for the CPU, memory and storage your services use, however many routes you plan.
+- **Your data stays yours.** Stop locations, schedules and fleet details are processed inside your own Railway project, over a private network. No third-party routing API ever sees them.
+- **Your rules, not a vendor's.** Pick any region, plan for trucks, cars, bikes or walkers, and set your own limits. You get 500 jobs per request out of the box, while Mapbox's Matrix API stops at [25 points](https://docs.mapbox.com/api/navigation/matrix/).
+- **No lock-in.** Both engines are open source, so you can move them wherever you like.
+
 ## When to use it
 
 - **Delivery and field-service routing** with capacities, time windows, skills,
