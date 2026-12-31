@@ -1,5 +1,7 @@
 # VROOM + Valhalla on Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/vroom-valhalla)
+
 Self-hosted vehicle route optimisation: [VROOM](https://github.com/VROOM-Project/vroom)
 solves the problem, [Valhalla](https://github.com/kolebjak/railway-valhalla) supplies
 real road travel times over any OpenStreetMap region. Post vehicles and stops, get
@@ -19,6 +21,7 @@ Not included: geocoding, live traffic, a map UI and authentication.
 
 | | |
 | --- | --- |
+| Deploy | [railway.com/deploy/vroom-valhalla](https://railway.com/deploy/vroom-valhalla) |
 | Image | `ghcr.io/kolebjak/railway-vroom:latest` (`linux/amd64`, `linux/arm64`) |
 | Engine | VROOM 1.15.0, upstream [HTTP API](https://github.com/VROOM-Project/vroom/blob/v1.15.0/docs/API.md) unchanged |
 | Endpoints | `POST /` to solve, `GET /health` |

@@ -1,7 +1,8 @@
 # Publishing this as a Railway template
 
 Services, volumes and variables live in Railway's template composer and cannot be
-committed, so this is done once in the UI.
+committed, so this is done once in the UI. The template is live at
+[railway.com/deploy/vroom-valhalla](https://railway.com/deploy/vroom-valhalla).
 
 1. Push to `main`. The *Image* workflow tests and publishes
    `ghcr.io/kolebjak/railway-vroom`. Make that package **public** in its GitHub
@@ -29,5 +30,8 @@ committed, so this is done once in the UI.
    `PORT` is set by hand on that service, because Railway only injects it at runtime.
 5. Leave public networking off for `valhalla`. Turn it on for `vroom` (port 3000) only
    if you accept an unauthenticated solver on the internet.
-6. Deploy it once from the composer, run the README's `curl`, then publish and add the
-   deploy button to `README.md`.
+6. Give every variable a description, both services an icon, and the template an icon,
+   a category and an overview. Railway will not list it without them. The template
+   icon must be a URL ending in an image extension: `assets/vroom.png` in this repo.
+7. Deploy it once from its share link and run the README's `curl` in the `vroom`
+   service's console, then publish.
